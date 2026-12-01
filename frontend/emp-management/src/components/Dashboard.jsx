@@ -13,7 +13,7 @@ const Dashboard = () => {
   const fetchEmployee = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/employees/employees",
+        "https://employee-management-system-1mmv.onrender.com/api/employees/employees",
       );
       setEmployees(res.data.employees);
     } catch (error) {
@@ -23,7 +23,7 @@ const Dashboard = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/employees/delete/${id}`);
+      await axios.delete(`https://employee-management-system-1mmv.onrender.com/api/employees/delete/${id}`);
       alert("employee deleted successfully");
       fetchEmployee();
     } catch (error) {

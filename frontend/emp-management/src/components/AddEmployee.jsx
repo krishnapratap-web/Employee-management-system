@@ -25,13 +25,13 @@ const AddEmployee = ({ onClose, onEmployeeAdded, employeeToEdit }) => {
     try {
       if (employeeToEdit) {
         await axios.put(
-          `http://localhost:5000/api/employees/update/${employeeToEdit._id}`,
+          `https://employee-management-system-1mmv.onrender.com/api/employees/update/${employeeToEdit._id}`,
           formData,
         );
 
         alert("Employee Updated Successfully");
       } else {
-        await axios.post("http://localhost:5000/api/employees/add", formData);
+        await axios.post("https://employee-management-system-1mmv.onrender.com/api/employees/add", formData);
 
         alert("Employee Added Successfully");
       }
@@ -134,7 +134,7 @@ const AddEmployee = ({ onClose, onEmployeeAdded, employeeToEdit }) => {
               onChange={handleChange}
               required
             >       
-              <option value="Choose Status">Choose Status</option>
+              <option value="" disabled>Choose Status</option>
               <option value="Active">Active</option>
               <option value="Inactive">Inactive</option>
             </select>
